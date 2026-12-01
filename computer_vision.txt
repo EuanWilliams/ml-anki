@@ -1,0 +1,241 @@
+#separator:tab
+#html:false
+#notetype:Basic
+#deck:Model Learning
+#tags column:3
+What is a convolution in a CNN?	A layer that slides learned kernels across the input, computing a weighted sum at each position to detect local patterns.	cnn
+What is a kernel?	A single 2D grid of weights applied to one input channel.	cnn
+What is a filter?	A stack of kernels, one per input channel, that produces one output channel.	cnn
+What is stride?	How many pixels the kernel moves between positions.	cnn
+Does stride affect the number of output channels?	No, stride only changes the spatial size (height and width).	cnn
+What determines the number of output channels of a conv layer?	The number of filters, not the kernel size or stride.	cnn
+What happens to the output size if you double the stride?	Height and width roughly halve.	cnn
+What is the trade-off of a larger stride?	Faster and smaller outputs, but fine spatial detail is lost.	cnn
+A 2×2 kernel, stride 2, no padding is applied to a 64×64 input. What is the output size?	32×32.	cnn
+A 3×3 kernel, stride 1, padding 1 is applied to a 32×32 input. What is the output size?	32×32, as this combination preserves size.	cnn
+A 3×3 kernel, stride 1, no padding is applied to a 32×32 input. What is the output size?	30×30, as each side loses one pixel.	cnn
+A conv layer has 32 input channels and 64 filters. How many output channels?	64.	cnn
+A 3×3 filter reads 32 input channels. How many weights does it have?	288 (3 × 3 × 32), plus one bias.	cnn
+What is padding?	Extra border pixels (usually zeros) added around the input.	cnn
+When should padding be used?	To keep the output the same size as the input, or stop edge pixels being under-used.	cnn
+What is the conv output size formula?	⌊(W − K + 2P) / S⌋ + 1, where W = input size, K = kernel size, P = padding, S = stride.	cnn
+What is a channel?	One 2D layer of a tensor's depth, e.g. the red channel of an image or one feature map.	cnn
+What is a feature map?	The 2D output of one filter, showing where its pattern appears in the input.	cnn
+What is a receptive field?	The region of the input image that influences a given output value.	cnn
+Why does the receptive field grow in deeper layers?	Each layer combines neighbouring outputs of the previous one, which already cover a patch.	cnn
+What is pooling?	A layer that shrinks feature maps by summarising small regions, e.g. taking the max or average.	cnn
+What is global average pooling?	Squashing each feature map down to a single number by taking its average.	cnn
+When should global average pooling be used?	Before the classifier head, so the model works with any input size and needs fewer parameters.	cnn
+What is a 1×1 convolution?	A convolution that mixes information across channels at each pixel, without looking at neighbours.	cnn
+When should a 1×1 convolution be used?	To change the number of channels cheaply, e.g. in bottlenecks or residual shortcuts.	cnn
+What is a backbone?	The feature-extracting part of a network, which task-specific heads build on.	cnn
+What is a head?	The final task-specific layers that turn backbone features into predictions.	cnn
+What is a fully connected (linear) layer?	A layer where every output is a weighted sum of every input, plus a bias.	cnn
+What is a parameter?	A value the model learns during training, i.e. a weight or bias.	cnn
+What is a hyperparameter?	A setting you choose before training, e.g. learning rate or batch size.	cnn
+What is batch normalisation?	A layer that keeps each channel's activations on a consistent scale as they pass through the network.	normalisation_regularisation
+What does batch normalisation do to activations?	Shifts and rescales each channel to zero mean and unit variance, using the current batch's statistics.	normalisation_regularisation
+What are γ and β in batch normalisation?	Learnable scale and shift that let the network undo the normalisation where that helps.	normalisation_regularisation
+Why does batch normalisation help training?	Stable activation scales allow higher learning rates and faster, more reliable convergence.	normalisation_regularisation
+When should batch normalisation be used?	After conv layers in deep CNNs, provided batch sizes aren't tiny.	normalisation_regularisation
+Why does batch normalisation struggle with small batches?	The mean and variance from a few samples are noisy estimates.	normalisation_regularisation
+How does batch normalisation behave in eval mode?	It uses running averages saved during training instead of the current batch's statistics.	normalisation_regularisation
+What is layer normalisation?	Normalisation across the features within each sample, so it doesn't depend on batch size.	normalisation_regularisation
+When should layer normalisation be used?	In transformers, or when batches are small or variable.	normalisation_regularisation
+What is a residual connection?	A shortcut that skips over a block and adds the block's input to its output.	normalisation_regularisation
+When should residual connections be used?	In deep networks, so gradients can flow back easily through many layers.	normalisation_regularisation
+What is overfitting?	When a model fits noise and specifics of the training data rather than patterns that generalise to unseen data.	normalisation_regularisation
+What is the symptom of overfitting?	Training loss keeps falling while validation loss rises.	normalisation_regularisation
+What is underfitting?	When a model is too simple or undertrained to capture the patterns in the data.	normalisation_regularisation
+What is the symptom of underfitting?	Training and validation loss both stay high.	normalisation_regularisation
+What is regularisation?	Any technique that reduces overfitting by constraining model capacity or adding noise during training.	normalisation_regularisation
+What is dropout?	A regularisation layer that randomly zeroes activations with probability p during training, scaling the rest by 1/(1−p).	normalisation_regularisation
+Why does dropout reduce overfitting?	The network can't rely on any single neuron, so it learns more robust, spread-out features.	normalisation_regularisation
+When should dropout be used?	When a model overfits, typically in the fully connected layers.	normalisation_regularisation
+Where in a CNN is dropout usually placed?	In the classifier head, before or between the fully connected layers.	normalisation_regularisation
+Why is dropout rarely placed between conv layers?	Neighbouring pixels are highly correlated, so dropping single activations does little.	normalisation_regularisation
+What does the dropout probability p mean?	The chance that each activation is zeroed during training.	normalisation_regularisation
+Is dropout active during inference?	No, model.eval() turns it off.	normalisation_regularisation
+What is weight decay?	A regularisation technique that shrinks weights towards zero on each update; for SGD it is equivalent to an L2 penalty.	normalisation_regularisation
+What is data augmentation?	Randomly altering training images (flips, crops, colour changes) so the model sees more variety.	normalisation_regularisation
+When should data augmentation be used?	When data is limited or the model must cope with variation like lighting or orientation.	normalisation_regularisation
+What is transfer learning?	Starting from a model pretrained on another dataset and fine-tuning it on your task.	normalisation_regularisation
+When should transfer learning be used?	When your dataset is small or similar to the pretraining data.	normalisation_regularisation
+What is a derivative?	The rate of change of a function's output with respect to its input.	training
+What is a partial derivative?	The rate of change of a function with respect to one input, holding the others fixed.	training
+What is a gradient?	The vector of partial derivatives of the loss with respect to each parameter, giving how much and in which direction the loss changes as each parameter changes.	training
+What is the forward pass?	Running inputs through the network to get predictions and the loss.	training
+What is the backward pass?	Working back from the loss to compute the gradient for every parameter.	training
+What is the chain rule?	The derivative of a composite function is the product of each step's derivative: d/dx f(g(x)) = f′(g(x)) · g′(x).	training
+Why does backpropagation need the chain rule?	A network is a chain of nested functions, so an early layer's gradient is the product of the derivatives of every later layer.	training
+What is backpropagation?	The algorithm that computes gradients by applying the chain rule backwards from the loss.	training
+What is gradient descent?	An optimisation method that iteratively updates parameters by subtracting the learning rate times the loss gradient, moving towards a minimum.	training
+What is the learning rate?	The scalar that scales the gradient in each parameter update, controlling step size.	training
+What is the symptom of too high a learning rate?	Loss oscillates, diverges or becomes NaN.	training
+What is the symptom of too low a learning rate?	Loss decreases very slowly or stalls early.	training
+What is an epoch?	One full pass over the training dataset.	training
+What is a batch?	A group of samples processed together in one forward and backward pass.	training
+What is an optimiser?	The algorithm that decides how to update parameters from their gradients.	training
+What is SGD?	Gradient descent that estimates the gradient from a random mini-batch each step.	training
+What is momentum?	Stepping along an exponentially decaying average of past gradients, which damps oscillation and accelerates progress along consistent directions.	training
+When should SGD with momentum be used?	When you can tune a learning rate schedule and want strong final generalisation, e.g. classic CNN training.	training
+What is Adam?	An optimiser combining momentum with per-parameter step sizes scaled by a running average of squared gradients.	training
+When should Adam be used?	As a fast-converging default that needs little tuning.	training
+What is AdamW?	Adam with weight decay applied separately from the gradient update, which regularises more correctly.	training
+When should AdamW be used?	As a strong default for modern models, especially transformers and fine-tuning.	training
+What is RMSprop?	An optimiser that scales each parameter's step by a running average of its squared gradients.	training
+What is a learning rate scheduler?	A rule that changes the learning rate during training, usually reducing it over time.	training
+What is warmup?	Starting with a small learning rate and ramping up over the first steps to avoid early instability.	training
+What is the validation set for?	Tuning hyperparameters and picking checkpoints without touching the test set.	training
+What is the test set for?	A final, unbiased estimate of how the model performs on unseen data.	training
+What is early stopping?	Stopping training once validation performance stops improving.	training
+What are vanishing gradients?	Gradients shrinking towards zero as they pass back through many layers.	training
+What is the symptom of vanishing gradients?	Early layers barely change and the loss plateaus.	training
+What are exploding gradients?	Gradients growing very large as they pass back through layers.	training
+What is the symptom of exploding gradients?	Loss spikes or becomes NaN.	training
+What is gradient clipping?	Capping gradient size before each update to prevent exploding gradients.	training
+What is an activation function?	A function applied to a layer's output that introduces non-linearity into the model.	activation_functions
+Why are activation functions needed?	Without them, stacked layers collapse into a single linear transformation.	activation_functions
+What is ReLU?	An activation function that introduces non-linearity by passing positives through and setting negatives to zero: max(0, x).	activation_functions
+When should ReLU be used?	As the default activation for hidden layers in CNNs.	activation_functions
+What is a dying ReLU?	A unit whose input is always negative, so it outputs zero and receives zero gradient, and its weights stop updating.	activation_functions
+What is Leaky ReLU?	An activation like ReLU but letting a small fraction of negatives through, e.g. 0.01x.	activation_functions
+When should Leaky ReLU be used?	When ReLUs are dying, seen as loss plateauing early while many activations are zero for every input.	activation_functions
+What is the sigmoid function?	An S-shaped activation, 1 / (1 + e^−x), that maps any real number into (0, 1).	activation_functions
+What is the input and output of a sigmoid function?	Any real number in; a value in (0, 1) out.	activation_functions
+When should sigmoid be used as an output activation?	For binary or multi-label outputs, where each output is an independent probability.	activation_functions
+What is softmax?	An activation that exponentiates a vector of scores and normalises them into a probability distribution summing to 1.	activation_functions
+What is the input and output of softmax?	A vector of real numbers in; a probability vector summing to 1 out.	activation_functions
+When should softmax be used?	For multi-class outputs where exactly one class is correct.	activation_functions
+Which activation is used for multi-label outputs?	Sigmoid, applied per label.	activation_functions
+What is tanh?	An S-shaped activation that squashes inputs into the range −1 to 1.	activation_functions
+Where is tanh commonly used as an output?	GAN generators, producing images scaled to [−1, 1].	activation_functions
+What does GELU stand for?	Gaussian Error Linear Unit.	activation_functions
+What is GELU?	An activation, x · Φ(x) where Φ is the Gaussian CDF, that introduces non-linearity like a smooth version of ReLU.	activation_functions
+How does GELU treat negative inputs?	It lets small negative values through rather than zeroing them all.	activation_functions
+How does GELU differ from Leaky ReLU?	GELU is a smooth curve; Leaky ReLU is two straight lines with a kink at zero.	activation_functions
+When should GELU be used?	In transformers and many modern architectures such as ViT and ConvNeXt.	activation_functions
+What is SiLU (Swish)?	A smooth ReLU-like activation, x × sigmoid(x).	activation_functions
+Where is SiLU commonly used?	Modern CNNs and detectors, e.g. EfficientNet and recent YOLO versions.	activation_functions
+What is a loss function?	A differentiable function giving a scalar measure of prediction error, which training minimises.	loss_functions
+What does cross-entropy loss measure?	The negative log of the probability assigned to the correct class, which heavily penalises confident wrong predictions.	loss_functions
+When should cross-entropy loss be used?	For single-label multi-class classification.	loss_functions
+What input does nn.CrossEntropyLoss expect?	Raw logits, as it applies log-softmax internally.	loss_functions
+What does binary cross-entropy measure?	The cross-entropy of independent yes/no (Bernoulli) predictions, averaged over outputs.	loss_functions
+When should BCEWithLogitsLoss be used?	For binary or multi-label classification, fed raw logits.	loss_functions
+Why use BCEWithLogitsLoss over sigmoid + BCELoss?	It combines them in a numerically stable way.	loss_functions
+What is pos_weight in BCEWithLogitsLoss?	A per-label weight on positive examples to counter class imbalance.	loss_functions
+What does MSE loss measure?	The average squared difference between predictions and targets.	loss_functions
+When should MSE loss be used?	For regression where large errors should be punished heavily.	loss_functions
+What does L1 loss measure?	The average absolute difference between predictions and targets.	loss_functions
+When should L1 / Smooth L1 loss be used?	For regression such as box coordinates, when outliers shouldn't dominate.	loss_functions
+What is focal loss?	Cross-entropy scaled by (1 − p)^γ, which down-weights well-classified examples so training focuses on hard ones.	loss_functions
+When should focal loss be used?	Under heavy class imbalance, e.g. lots of background vs few objects in detection.	loss_functions
+What does Dice loss measure?	How poorly the predicted mask overlaps the true mask (one minus Dice).	loss_functions
+When should Dice loss be used?	In segmentation when the object is small relative to the background.	loss_functions
+What is an IoU-based box loss (e.g. GIoU)?	A detection loss that directly penalises poor overlap between predicted and true boxes.	loss_functions
+What is image classification?	Assigning one label to a whole image.	task_types
+What is multi-label classification?	Assigning any number of independent labels to one image.	task_types
+What is the difference between multi-class and multi-label?	Multi-class picks exactly one class; multi-label can pick zero, one or many.	task_types
+A multi-label classifier has 14 labels. How many output logits does it need?	14, one per label.	task_types
+What is object detection?	Finding objects with bounding boxes and classifying each one.	task_types
+What is semantic segmentation?	Labelling every pixel with a class, without separating individual objects.	task_types
+What is instance segmentation?	Producing a separate pixel mask for each individual object.	task_types
+What is panoptic segmentation?	Every pixel gets a class, and each object also gets its own instance ID.	task_types
+What is a bounding box?	A rectangle, e.g. (x1, y1, x2, y2), drawn around an object.	task_types
+What is an anchor box?	A preset reference box that a detector predicts adjustments to.	task_types
+What is non-maximum suppression (NMS)?	A post-processing step that removes overlapping duplicate detections, keeping the highest-scoring one.	task_types
+What is a one-stage detector?	A detector that predicts boxes and classes in a single pass, e.g. YOLO.	task_types
+What is a two-stage detector?	A detector that first proposes candidate regions, then classifies and refines them, e.g. Faster R-CNN.	task_types
+What is an encoder-decoder architecture?	A network that downsamples the input into compact features, then upsamples them back to full resolution.	task_types
+What is U-Net?	An encoder-decoder segmentation network with skip connections linking matching resolutions.	task_types
+What is a feature pyramid network (FPN)?	A structure combining features from several scales so objects of different sizes can be detected.	task_types
+What is a transposed convolution?	A learnable upsampling layer that increases spatial size.	task_types
+What is a logit?	A raw, unbounded model output before the activation.	outputs
+What does argmax return?	The index of the largest value.	outputs
+When should argmax be used on model outputs?	In single-label classification, to pick the predicted class.	outputs
+What is a decision threshold?	The probability cut-off above which a prediction counts as positive.	outputs
+What is a confidence score?	The model's predicted probability for its output.	outputs
+What is model calibration?	How closely predicted confidences match observed accuracy, e.g. predictions made at 80% confidence should be right 80% of the time.	outputs
+What is class imbalance?	When some classes have far fewer examples than others.	outputs
+What is accuracy?	The fraction of all predictions that are correct.	metrics
+What is the formula for accuracy?	(TP + TN) / (TP + TN + FP + FN).	metrics
+When is accuracy misleading?	When classes are imbalanced, e.g. 99% accuracy from always predicting the majority class.	metrics
+What is a false positive?	A false alarm: predicting positive when the truth is negative.	metrics
+What is a false negative?	A miss: predicting negative when the truth is positive.	metrics
+What is a confusion matrix?	A table counting predicted vs actual classes, showing which classes get mixed up.	metrics
+What is precision?	Of everything the model flagged as positive, the fraction that was actually positive.	metrics
+What is the formula for precision?	TP / (TP + FP).	metrics
+What is recall?	Of all actual positives, the fraction the model found.	metrics
+What is the formula for recall?	TP / (TP + FN).	metrics
+A model finds 8 of 10 real defects and raises 8 false alarms. What is its recall?	0.8 (8 / 10).	metrics
+A model finds 8 of 10 real defects and raises 8 false alarms. What is its precision?	0.5 (8 / 16).	metrics
+When should recall be prioritised?	When missing a positive is costly, e.g. safety hazards.	metrics
+When should precision be prioritised?	When false alarms are costly.	metrics
+What is F1 score?	The harmonic mean of precision and recall, which is low if either one is low.	metrics
+What is the formula for F1 score?	2 × (precision × recall) / (precision + recall).	metrics
+What is a precision-recall curve?	A plot of precision against recall as the decision threshold changes.	metrics
+What is a ROC curve?	A plot of true positive rate against false positive rate as the decision threshold changes.	metrics
+What is the true positive rate (TPR)?	The fraction of actual positives correctly identified; another name for recall.	metrics
+What is the formula for true positive rate?	TP / (TP + FN).	metrics
+What is the false positive rate (FPR)?	The fraction of actual negatives incorrectly flagged as positive.	metrics
+What is the formula for false positive rate?	FP / (FP + TN).	metrics
+What does AUROC measure?	The area under the ROC curve, equal to the probability a random positive is scored above a random negative, independent of threshold.	metrics
+When is PR-AUC preferred over AUROC?	When positives are rare.	metrics
+What is average precision (AP)?	The area under one class's precision-recall curve.	metrics
+What is mAP?	Average precision averaged across classes; the standard detection metric.	metrics
+What is IoU?	How much two boxes or masks overlap, as a fraction of their combined area.	metrics
+What is the formula for IoU?	Area of intersection / area of union, i.e. |A ∩ B| / |A ∪ B|.	metrics
+Two 100 px² boxes overlap by 50 px². What is their IoU?	≈0.33 (50 / 150).	metrics
+When is a detection a true positive?	When it overlaps an unmatched ground-truth box of the same class above an IoU threshold.	metrics
+What does mAP@0.5 mean?	mAP where a detection counts as correct at IoU ≥ 0.5.	metrics
+What does mAP@0.5:0.95 mean?	mAP averaged over IoU thresholds 0.5 to 0.95 in steps of 0.05, rewarding precise boxes.	metrics
+What is mean IoU (mIoU)?	IoU per class averaged over classes; the standard segmentation metric.	metrics
+What is the formula for mIoU?	The sum of per-class IoU divided by the number of classes.	metrics
+What is the Dice coefficient?	A 0 to 1 overlap score between two masks, equivalent to pixel-level F1.	metrics
+What is the formula for the Dice coefficient?	2 × |A ∩ B| / (|A| + |B|).	metrics
+What is macro averaging?	Computing a metric per class, then averaging classes equally.	metrics
+What is micro averaging?	Pooling every prediction across classes before computing the metric.	metrics
+When should macro averaging be used?	When rare classes matter as much as common ones.	metrics
+What channel order does OpenCV load?	BGR.	preprocessing
+What tensor layout does PyTorch expect for image batches?	(N, C, H, W).	preprocessing
+Why normalise with ImageNet mean/std?	Pretrained models expect inputs matching the distribution they were trained on.	preprocessing
+What is train/serve skew?	A mismatch between training and inference preprocessing that silently degrades results.	preprocessing
+Which augmentations must also transform labels?	Geometric ones (flips, crops, rotations, scaling), so boxes and masks move too.	preprocessing
+Which interpolation should be used to resize segmentation masks?	Nearest-neighbour, so class IDs aren't blended.	preprocessing
+What is letterboxing?	Resizing to fit while keeping aspect ratio, then padding the leftover space.	preprocessing
+What is uint8 overflow?	Pixel values wrapping around past 255 instead of capping.	preprocessing
+What is a GAN?	Two networks, a generator and a discriminator, trained against each other to produce realistic data.	gans
+What does a GAN generator do?	Creates fake samples, usually from random noise.	gans
+What does a GAN discriminator do?	Classifies inputs as real or generated, providing the training signal for the generator.	gans
+What is the generator's training objective?	To maximise the discriminator's error on generated samples, i.e. get them classified as real.	gans
+What is mode collapse?	When the generator only produces a narrow range of outputs.	gans
+What is the symptom of mode collapse?	Generated samples look nearly identical regardless of input noise.	gans
+What is a conditional GAN?	A GAN given a label or input image to control what it generates.	gans
+What is CycleGAN?	A GAN that translates images between two domains without needing paired examples.	gans
+What is cycle consistency?	Translating A→B→A should give back the original image.	gans
+What is synthetic data?	Artificially generated training data.	gans
+What is the domain gap?	The difference between source (e.g. synthetic) data and the real data the model will face.	gans
+What is shortcut learning?	A model exploiting spurious cues instead of the features you intended it to learn.	gans
+What is a diffusion model?	A generative model that learns to create images by reversing a gradual noising process.	gans
+What does optimizer.zero_grad() do?	Resets parameters' .grad values (to None by default), because PyTorch accumulates gradients across backward calls.	pytorch
+When should optimizer.zero_grad() be used?	Once per training step, before loss.backward().	pytorch
+What does loss.backward() do?	Computes the gradient of the loss for every parameter.	pytorch
+What does optimizer.step() do?	Updates the parameters using their current gradients.	pytorch
+What does model.train() do?	Switches layers like dropout and batch norm to training behaviour.	pytorch
+What does model.eval() do?	Switches dropout and batch norm to inference behaviour.	pytorch
+When should model.eval() be used?	Before validation, testing or inference.	pytorch
+What does torch.no_grad() do?	Turns off gradient tracking to save memory and compute.	pytorch
+When should torch.no_grad() be used?	During validation and inference.	pytorch
+What does .to(device) do?	Moves a tensor or model to a device such as CPU, CUDA or MPS.	pytorch
+What is MPS?	Apple's Metal GPU backend for PyTorch.	pytorch
+What does .item() do?	Returns a single-element tensor's value as a plain Python number.	pytorch
+What does .detach() do?	Returns a tensor disconnected from the autograd graph.	pytorch
+What is a Dataset?	An object that returns one sample by index and knows its length.	pytorch
+What is a DataLoader?	A wrapper that batches, shuffles and loads Dataset samples in parallel.	pytorch
+What does pin_memory do?	Uses page-locked host memory to speed up CPU-to-GPU transfers.	pytorch
+What is nn.Module?	The base class for all PyTorch layers and models.	pytorch
+What is autograd?	PyTorch's engine that automatically records operations and computes gradients.	pytorch
+What does requires_grad do?	Tells autograd to track operations on a tensor so its gradient can be computed.	pytorch
+What does state_dict() return?	A dict of a model's learned parameters and buffers.	pytorch
+What is safetensors?	A safe, fast file format for saving model weights.	pytorch
