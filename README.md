@@ -1,11 +1,8 @@
 # ml-anki
-Anki flashcard deck for all things machine learning.
+Anki flashcard deck for all things machine learning. Developed in collaboration with Claude.
 
 ## Computer Vision Deck:
 ## Topics covered
-
-## Topics covered
-
 - CNN fundamentals
 - Normalisation and regularisation
 - Training and optimisation
