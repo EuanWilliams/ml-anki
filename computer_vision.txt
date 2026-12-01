@@ -1,7 +1,7 @@
 #separator:tab
 #html:false
 #notetype:Basic
-#deck:Model Learning
+#deck:Computer Vision
 #tags column:3
 What is a convolution in a CNN?	A layer that slides learned kernels across the input, computing a weighted sum at each position to detect local patterns.	cnn
 What is a kernel?	A single 2D grid of weights applied to one input channel.	cnn
